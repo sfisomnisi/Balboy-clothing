@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+<web-app version="6.0" metadata-complete="true" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
 
-    <!-- 🚨 FIXED: Commented out AppInit so Tomcat stops crashing on startup 🚨 -->
-    <!-- <listener><listener-class>com.balboy.servlet.AppInit</listener-class></listener> -->
-    
+    <!-- Creates / upgrades the database tables and seeds the admin + footer pages at start-up -->
+    <listener><listener-class>com.balboy.servlet.AppInit</listener-class></listener>
     <!-- Records logout time of every session -->
     <listener><listener-class>com.balboy.servlet.SessionTracker</listener-class></listener>
 
@@ -79,7 +78,6 @@
 
     <session-config><session-timeout>60</session-timeout></session-config>
     <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
-    
     <jsp-config>
         <jsp-property-group>
             <url-pattern>*.jsp</url-pattern>
@@ -88,7 +86,7 @@
         </jsp-property-group>
     </jsp-config>
 
-    <!-- Friendly error pages (all handled by /error.jsp) -->
+    <!-- ===== Friendly error pages (all handled by /error.jsp) ===== -->
     <error-page><error-code>400</error-code><location>/error.jsp</location></error-page>
     <error-page><error-code>401</error-code><location>/error.jsp</location></error-page>
     <error-page><error-code>403</error-code><location>/error.jsp</location></error-page>
