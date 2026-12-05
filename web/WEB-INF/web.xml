@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
 
-    <!-- We removed AppInit completely so Tomcat stops crashing -->
-    <listener><listener-class>com.balboy.servlet.SessionTracker</listener-class></listener>
-
-    <!-- Only ADMIN users can open /admin/* -->
-    <filter><filter-name>AdminFilter</filter-name><filter-class>com.balboy.filter.AdminFilter</filter-class></filter>
-    <filter-mapping><filter-name>AdminFilter</filter-name><url-pattern>/admin/*</url-pattern></filter-mapping>
-
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
         <servlet-class>com.balboy.servlet.LoginServlet</servlet-class>

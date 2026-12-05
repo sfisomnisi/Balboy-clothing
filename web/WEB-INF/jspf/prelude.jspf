@@ -1,4 +1,10 @@
-<%@ page import="java.util.*,java.sql.Timestamp,com.balboy.model.*,com.balboy.dao.*,com.balboy.util.Util" %><%
+<%@ page import="java.util.*, java.sql.Timestamp, com.balboy.model.*, com.balboy.dao.*, com.balboy.util.Util, com.balboy.servlet.*" %>
+<%
     String ctx = request.getContextPath();
-    User me = (User) session.getAttribute("loggedUser");
+    User me = null;
+    try {
+        me = (User) session.getAttribute("loggedUser");
+    } catch (Exception e) {
+        // Ignore session errors
+    }
 %>
