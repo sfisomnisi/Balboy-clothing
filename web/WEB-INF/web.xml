@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="6.0" metadata-complete="true" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+
+    <!-- Creates / upgrades the database tables and seeds the admin + footer pages at start-up -->
+    <listener><listener-class>com.balboy.servlet.AppInit</listener-class></listener>
+    <!-- Records logout time of every session -->
+    <listener><listener-class>com.balboy.servlet.SessionTracker</listener-class></listener>
+
+    <!-- Only ADMIN users can open /admin/* -->
+    <filter><filter-name>AdminFilter</filter-name><filter-class>com.balboy.filter.AdminFilter</filter-class></filter>
+    <filter-mapping><filter-name>AdminFilter</filter-name><url-pattern>/admin/*</url-pattern></filter-mapping>
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.RegisterServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ForgotPasswordServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.ForgotPasswordServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ImageServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.ImageServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>SubscribeServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.SubscribeServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CartServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.CartServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CheckoutServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.CheckoutServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ContactServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.ContactServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>SearchServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.SearchServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>NotifyServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.NotifyServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>AdminServlet</servlet-name>
+        <servlet-class>com.balboy.servlet.AdminServlet</servlet-class>
+        <multipart-config>
+            <max-file-size>8388608</max-file-size>
+            <max-request-size>41943040</max-request-size>
+        </multipart-config>
+    </servlet>
+
+    <servlet-mapping><servlet-name>LoginServlet</servlet-name><url-pattern>/LoginServlet</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>RegisterServlet</servlet-name><url-pattern>/RegisterServlet</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>LogoutServlet</servlet-name><url-pattern>/LogoutServlet</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>ForgotPasswordServlet</servlet-name><url-pattern>/ForgotPasswordServlet</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>ImageServlet</servlet-name><url-pattern>/image</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>SubscribeServlet</servlet-name><url-pattern>/subscribe</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>CartServlet</servlet-name><url-pattern>/cart</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>CheckoutServlet</servlet-name><url-pattern>/checkout</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>ContactServlet</servlet-name><url-pattern>/contact</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>SearchServlet</servlet-name><url-pattern>/search</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>NotifyServlet</servlet-name><url-pattern>/admin/notify</url-pattern></servlet-mapping>
+    <servlet-mapping><servlet-name>AdminServlet</servlet-name><url-pattern>/admin/do/*</url-pattern></servlet-mapping>
+
+    <session-config><session-timeout>60</session-timeout></session-config>
+    <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <include-prelude>/WEB-INF/jspf/prelude.jspf</include-prelude>
+        </jsp-property-group>
+    </jsp-config>
+
+    <!-- ===== Friendly error pages (all handled by /error.jsp) ===== -->
+    <error-page><error-code>400</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>401</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>403</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>404</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>405</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>408</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>413</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>414</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>415</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>429</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>500</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>502</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>503</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>504</error-code><location>/error.jsp</location></error-page>
+    <error-page><exception-type>java.lang.Throwable</exception-type><location>/error.jsp</location></error-page>
+</web-app>
