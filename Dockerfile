@@ -10,8 +10,11 @@ COPY web/. /usr/local/tomcat/webapps/ROOT/
 COPY app_build/web/WEB-INF/classes /usr/local/tomcat/webapps/ROOT/WEB-INF/classes
 COPY app_build/web/WEB-INF/lib /usr/local/tomcat/webapps/ROOT/WEB-INF/lib
 
-# 🚨 COPY THE DRIVER DIRECTLY TO TOMCAT'S GLOBAL LIB FOLDER 🚨
+# Copy the PostgreSQL driver to Tomcat's lib folder
 COPY web/WEB-INF/lib/postgresql-42.7.3.jar /usr/local/tomcat/lib/
 
-EXPOSE 8080
+# 🚨 FIX: Change Tomcat's port to use Render's PORT environment variable (defaults to 10000) 🚨
+RUN sed -i 's/port="8080"/port="${PORT:-10000}"/' /usr/local/tomcat/conf/server.xml
+
+EXPOSE 10000
 CMD ["catalina.sh", "run"]
