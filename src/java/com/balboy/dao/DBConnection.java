@@ -4,26 +4,32 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Settings can be overridden with environment variables (useful on Render):
- *   DB_URL  default jdbc:derby://localhost:1527/Balboy_DB
- *   DB_USER default balboy      DB_PASS default 123
- * Embedded Derby example: DB_URL=jdbc:derby:/var/data/balboydb;create=true
- */
 public class DBConnection {
-    private static String env(String k, String d) {
-        String v = System.getenv(k);
-        return (v == null || v.isEmpty()) ? d : v;
-    }
-    private static final String URL = env("DB_URL", "jdbc:derby://localhost:1527/Balboy_DB");
-    private static final String USER = env("DB_USER", "balboy");
-    private static final String PASS = env("DB_PASS", "123");
+    // This checks if you are on Render (using Env Vars). If not, it uses local Derby.
+    private static final String URL = System.getenv("DB_URL") != null 
+            ? System.getenv("DB_URL") 
+            : "jdbc:derby://localhost:1527/Balboy_DB";
+            
+    private static final String USER = System.getenv("DB_USER") != null 
+            ? System.getenv("DB_USER") 
+            : "balboy";
+            
+    private static final String PASS = System.getenv("DB_PASS") != null 
+            ? System.getenv("DB_PASS") 
+            : "123";
 
     public static Connection getConnection() throws SQLException {
         try {
-            Class.forName(URL.startsWith("jdbc:derby://")
-                ? "org.apache.derby.jdbc.ClientDriver" : "org.apache.derby.jdbc.EmbeddedDriver");
-        } catch (ClassNotFoundException e) { throw new SQLException("Derby driver missing", e); }
+            if (URL.contains("postgresql") || URL.contains("postgres")) {
+                Class.forName("org.postgresql.Driver");
+            } else if (URL.contains("jdbc:derby://")) {
+                Class.forName("org.apache.derby.jdbc.ClientDriver");
+            } else if (URL.contains("jdbc:derby:")) {
+                Class.forName("org.apache.derby.jdbc.EmbeddedDriver");
+            }
+        } catch (ClassNotFoundException e) { 
+            throw new SQLException("Database driver missing", e); 
+        }
         return DriverManager.getConnection(URL, USER, PASS);
     }
 }
