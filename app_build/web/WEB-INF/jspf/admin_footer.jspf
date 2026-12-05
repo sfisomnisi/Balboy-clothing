@@ -1,0 +1,53 @@
+</div>
+<script>
+// ---- live notifications: pop-up + number on the bell while another page is open; nothing while the Notifications page is open ----
+(function(){
+  var last=<%= lastNotif %>, box=document.getElementById('toasts');
+  var onNotifPage=document.body.hasAttribute('data-notif-page');
+  function toast(n){
+    var d=document.createElement('div');d.className='toast k-'+n.kind;
+    var h=document.createElement('strong');h.textContent=n.title;
+    var p=document.createElement('div');p.textContent=n.body||'';
+    var t=document.createElement('small');t.textContent=n.time;
+    var x=document.createElement('button');x.type='button';x.textContent='\u00d7';x.onclick=function(e){e.stopPropagation();d.remove();};
+    d.appendChild(x);d.appendChild(h);d.appendChild(p);d.appendChild(t);
+    d.onclick=function(){if(n.link)location.href='<%= ctx %>/admin/'+n.link;};
+    box.appendChild(d);setTimeout(function(){d.classList.add('out');setTimeout(function(){d.remove();},400);},12000);
+  }
+  function poll(){
+    fetch('<%= ctx %>/admin/notify?after='+last+(onNotifPage?'&open=1':''),{credentials:'same-origin',cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      j.items.forEach(function(n){if(n.id>last)last=n.id;if(!onNotifPage)toast(n);});
+      var np=document.getElementById('notifPill'),mp=document.getElementById('msgPill');
+      var u=onNotifPage?0:j.unread;
+      np.textContent=u;np.style.display=u>0?'inline-block':'none';
+      mp.textContent=j.messages;mp.style.display=j.messages>0?'inline-block':'none';
+      if(j.items.length&&window.balboyOnNotify)window.balboyOnNotify(j.items);
+    }).catch(function(){});
+  }
+  setInterval(function(){if(!document.hidden)poll();},3000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)poll();});
+  if(onNotifPage)poll();
+})();
+// ---- quick search box above the first table / list of orders ----
+(function(){
+  var wrap=document.querySelector('.admin-wrap');if(!wrap||document.querySelector('.tfilter'))return;
+  var first=wrap.querySelector('.order, table.tbl');if(!first)return;
+  var inp=document.createElement('input');inp.type='search';inp.className='tfilter';
+  inp.placeholder='Search by name, number, e-mail, date or time...';
+  var q=new URLSearchParams(location.search).get('q');if(q)inp.value=q;
+  first.parentNode.insertBefore(inp,first);
+  function run(){
+    var v=inp.value.trim().toLowerCase();
+    var cards=wrap.querySelectorAll('.order');
+    if(cards.length){cards.forEach(function(c){c.style.display=(!v||c.textContent.toLowerCase().indexOf(v)>-1)?'':'none';});return;}
+    wrap.querySelectorAll('table.tbl').forEach(function(t){t.querySelectorAll('tr').forEach(function(r,i){if(i===0)return;r.style.display=(!v||r.textContent.toLowerCase().indexOf(v)>-1)?'':'none';});});
+  }
+  inp.addEventListener('input',run);run();
+})();
+</script>
+<% if (me != null) { %><script>
+(function(){try{var k='balboyEmails',e='<%= Util.json(me.getEmail() == null ? "" : me.getEmail().toLowerCase()) %>';if(!e)return;
+var l=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(l))l=[];l=l.filter(function(x){return x!==e;});l.unshift(e);localStorage.setItem(k,JSON.stringify(l.slice(0,8)));}catch(x){}})();
+</script><% } %>
+</body>
+</html>
