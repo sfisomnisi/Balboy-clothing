@@ -3,13 +3,10 @@ FROM tomcat:10.1-jdk17-temurin
 # Remove default Tomcat apps
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-# Create the ROOT directory
-RUN mkdir -p /usr/local/tomcat/webapps/ROOT
-
-# Copy the contents of your web folder into Tomcat's ROOT
+# Copy everything from your web folder directly into Tomcat's ROOT
 COPY web/. /usr/local/tomcat/webapps/ROOT/
 
-# Copy your compiled Java classes and libraries
+# Copy your compiled classes and libs from the renamed app_build folder
 COPY app_build/web/WEB-INF/classes /usr/local/tomcat/webapps/ROOT/WEB-INF/classes
 COPY app_build/web/WEB-INF/lib /usr/local/tomcat/webapps/ROOT/WEB-INF/lib
 
