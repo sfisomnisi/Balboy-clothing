@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
 
+    <!-- Start-up check: connects to the database and closes sessions left open by a restart. It never crashes Tomcat. -->
+    <listener><listener-class>com.balboy.servlet.AppInit</listener-class></listener>
+    <!-- Records the logout time of every session -->
+    <listener><listener-class>com.balboy.servlet.SessionTracker</listener-class></listener>
+
+    <!-- Only ADMIN users can open /admin/* -->
+    <filter><filter-name>AdminFilter</filter-name><filter-class>com.balboy.filter.AdminFilter</filter-class></filter>
+    <filter-mapping><filter-name>AdminFilter</filter-name><url-pattern>/admin/*</url-pattern></filter-mapping>
+
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
         <servlet-class>com.balboy.servlet.LoginServlet</servlet-class>
@@ -69,7 +78,7 @@
 
     <session-config><session-timeout>60</session-timeout></session-config>
     <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
-    
+
     <jsp-config>
         <jsp-property-group>
             <url-pattern>*.jsp</url-pattern>
@@ -78,7 +87,20 @@
         </jsp-property-group>
     </jsp-config>
 
+    <!-- Friendly error pages (all handled by /error.jsp) -->
+    <error-page><error-code>400</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>401</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>403</error-code><location>/error.jsp</location></error-page>
     <error-page><error-code>404</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>405</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>408</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>413</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>414</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>415</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>429</error-code><location>/error.jsp</location></error-page>
     <error-page><error-code>500</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>502</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>503</error-code><location>/error.jsp</location></error-page>
+    <error-page><error-code>504</error-code><location>/error.jsp</location></error-page>
     <error-page><exception-type>java.lang.Throwable</exception-type><location>/error.jsp</location></error-page>
 </web-app>

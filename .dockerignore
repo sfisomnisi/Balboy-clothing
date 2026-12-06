@@ -1,0 +1,6 @@
+.git
+.gitignore
+build
+dist
+nbproject/private
+*.war
